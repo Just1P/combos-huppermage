@@ -158,10 +158,8 @@ const C=[
 {b:'Lui retirer des PA',w:'Contre un monstre qui enchaîne plusieurs attaques.',g:[1,4],
  9:[[st('L','-2 PA',F),st('E','-2 PO','Feu + Air : -2 PA',1),st('O','Terre, -2 PM',T)],'Jusqu\'à -4 PA, -2 PO et -2 PM.','Utile surtout sur le dernier ennemi dangereux.'],
  8:[[st('L','-2 PA',F),st('E','-2 PO','Feu + Air : -2 PA',1),st('R','Vol de vie','Active la rune')],'Jusqu\'à -4 PA et -2 PO, et tu récupères un peu de vie.','Utile surtout sur le dernier ennemi dangereux.']},
-{h:'Personne à portée',b:'1er tour d\'attente',w:'Aucun ennemi à 8 cases ou moins. Place-toi d\'abord, puis lance tout sur ta propre case.',...both(
- [[st('B','+20 % de résistance','Rune Terre sous toi'),st('R','+40 Force, soin de 5 %','Rune consommée'),st('Or','Sur toi, sans te blesser','Rune Terre sous toi')],'+40 Force pendant 3 tours : ton prochain Onde, Drain, Orage tape environ 6 % plus fort.','Si aucune rune n\'apparaît après Bouclier, joue Orage, Runification, puis Bouclier. Écarte ton Chevalier : Orage repousse les alliés collés à toi. Garde Contribution, elle ne donne rien sans ennemi en état.'])},
-{b:'2e tour d\'attente',w:'Toujours personne à portée. Reste sur la même case, sinon tu perds la rune du tour d\'avant.',...both(
- [[st('R','+40 Force, soin de 5 %','Rune consommée'),st('Or','Sur toi, sans te blesser','Rune Terre sous toi'),st('R','+40 Force, soin de 5 %','Rune consommée')],'+120 Force au total avec le 1er tour : ton prochain Onde, Drain, Orage tape environ 20 % plus fort.','Runification se cumule jusqu\'à 6 fois. Dès qu\'un ennemi est à 8 cases ou moins, attaque plutôt que d\'attendre.'])}
+{h:'Personne à portée',b:'Ennemis trop loin',w:'Aucun ennemi à 8 cases ou moins : sans cible, tu ne peux presque pas te booster. Tes runes se posent seulement sous un ennemi touché.',...both(
+ [[st('B','+20 % de résistance','Sur toi ou un allié')],'+20 % de résistance pendant 2 tours.','Lance-le seulement si les ennemis peuvent t\'atteindre à leur tour : il a 3 tours de relance. Sinon, garde-le et place-toi pour attaquer au prochain tour. Si un ennemi est déjà en état Eau, même loin, Contribution sur toi devrait donner +150 Puissance (à vérifier en jeu).'])}
 ];
 const $=i=>document.getElementById(i);
 let s={pa:9,c:0};
