@@ -1,148 +1,178 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Combos Huppermage</title>
-<meta name="description" content="Aide-mémoire PvE pour l'Huppermage Terre dans Dofus : combos du tour 1, monstres, équipement et progression par niveau.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+<meta name="description" content="Aide-mémoire PvE pour l’Huppermage Terre dans Dofus : choisis la distance de ta cible, lis le combo à jouer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme:dark)">
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f22);--ink:light-dark(#2a1230,#fbeefa);--soft:light-dark(#fdebd6,#33203a);--hero:light-dark(#f7962f,#a84f0c);--on:light-dark(#2a1230,#fff);--panel:light-dark(#fff,#1d0f22);--line:light-dark(#2a123030,#ffffff30);
---terre:#87541f;--feu:#cc3a18;--eau:#1b69c2;--air:#33802f;--neutre:#6a3f8c}
+:root{color-scheme:light dark;--ink:light-dark(#121212,#fff);--paper:light-dark(#fff,#121212);--mute:light-dark(#626262,#a6a6a6);--line:light-dark(#dcdcdc,#383838);--wash:light-dark(#f3f3f3,#1f1f1f);--gut:clamp(1.25rem,5vw,5rem);--serif:"Instrument Serif",Georgia,serif;--sans:"Bricolage Grotesque",system-ui,sans-serif;--out:cubic-bezier(.2,.8,.2,1);
+--terre:#87541f;--feu:#c23a1a;--eau:#1b69c2;--air:#33802f;--neutre:#6a3f8c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:20px}h3{font-size:20px;margin-bottom:6px}
-p{margin:0;max-width:68ch}
-.band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1200px)/2))}
-@media(min-width:601px){.band{padding-inline:max(28px,calc((100vw - 1200px)/2))}}
-.hero{background:var(--hero);color:var(--on)}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
-button{font:700 15px/1.2 "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--on);border-radius:12px;background:transparent;color:var(--on);cursor:pointer;text-align:start}
-button[aria-pressed=true]{background:light-dark(#2a1230,#fff);color:light-dark(#fff,#2a1230)}
-button:focus-visible{outline:3px solid var(--on);outline-offset:3px}
-.pa{display:flex;gap:8px}.pa button{font-size:17px;min-width:76px;text-align:center}
-.tool{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:20px}
-#cases{display:grid;gap:8px;align-content:start}#cases h3{grid-column:1/-1;margin:10px 0 0}#cases h3:first-child{margin-top:0}
-.stage{background:var(--panel);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:22px}
-.stage h2{margin:0 0 6px}
-.chain{display:flex;flex-wrap:wrap;gap:18px 10px;list-style:none;margin:0;padding:0}
-.chain li{flex:1 1 118px;max-width:190px;text-align:center}
-.rune{display:block;width:96px;height:96px;margin:0 auto 6px}
-.chain b{display:block;font-size:17px;line-height:1.2}
-.chain span{display:block;font-size:14px;margin-top:3px}
-.chain em{display:inline-block;font-style:normal;font-weight:700;font-size:14px;line-height:1.25;margin-top:6px;padding:4px 9px;border-radius:9px;background:var(--soft)}
-.chain em.boom{background:var(--neutre);color:#fff}
-.range{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;max-width:600px}
-.range i{font-style:normal;font-weight:700;font-size:15px;text-align:center;padding:9px 0;border-radius:8px;background:var(--soft)}
-.range.long{grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
-@media(max-width:560px){.range.long{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.range .on{background:var(--hero);color:var(--on)}.range .me{background:var(--ink);color:var(--bg);font-size:14px}
-.out{display:grid;gap:8px}.out p:first-child{font-size:19px;font-weight:700;line-height:1.35}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
-.mix{display:flex;gap:14px;align-items:center}.mix svg{width:52px;height:52px;flex:none}.mix svg+svg{margin-left:-26px}
-.mix strong{display:block;font-family:"Baloo 2",system-ui,sans-serif;font-size:21px;line-height:1.1}
-.soft{background:var(--soft)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
-ul{margin:0;padding-inline-start:20px}li+li{margin-top:7px}.chain li+li{margin-top:0}
-small{font-size:14px;display:block;margin-top:24px}a{color:inherit}
-@media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}#cases{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid,.two{grid-template-columns:minmax(0,1fr)}.chain li{flex-basis:42%}.rune{width:80px;height:80px}button{font-size:14px;padding:8px 10px}}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:22px}nav a{font-weight:700;padding:10px 0;text-decoration-thickness:2px;text-underline-offset:5px}
-section{scroll-margin-top:12px}
-.scroll{overflow-x:auto;margin-top:24px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px}.scroll.wide table{min-width:680px}
-.calc{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;margin-top:20px}.calc label{font-weight:700;display:grid;gap:6px}
-input{font:700 18px/1 "Nunito Sans",system-ui,sans-serif;width:130px;min-height:46px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink)}input:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-#verdict{font-size:19px;font-weight:700;margin-top:18px;min-height:3em}
-.lv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}.lv b.n{font:800 30px/1 "Baloo 2",system-ui,sans-serif}.lv p+p{margin-top:4px}
-@media(max-width:560px){.lv{grid-template-columns:minmax(0,1fr)}}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p,ol,ul,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.9rem,7.4vw,5.6rem);line-height:.9;text-transform:uppercase}h1 em{text-transform:none}
+h2{font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1}
+h3{font-size:1.125rem;font-weight:600;line-height:1.3}h4{font-size:1rem;font-weight:600;line-height:1.35}
+p{max-width:62ch;text-wrap:pretty}.lead{color:var(--mute);margin-top:14px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-color .2s}
+a:hover{text-decoration-color:currentColor}
+:focus-visible,input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:var(--gut);top:-60px;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:9}.skip:focus{top:10px}
+.wrap{padding-inline:max(var(--gut),env(safe-area-inset-left)) max(var(--gut),env(safe-area-inset-right));max-width:1440px;margin-inline:auto}
+section{padding-block:clamp(56px,8vw,112px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+nav{display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;text-decoration:none;font-weight:500;font-size:1rem;line-height:44px;background:linear-gradient(currentColor,currentColor) 0 32px/0 1px no-repeat;transition:background-size .3s var(--out)}nav a:hover{background-size:100% 1px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+#theme{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background-color .2s,color .2s}#theme:hover{background:var(--ink);color:var(--paper)}#theme:active{transform:scale(.94)}#theme svg{transition:transform .5s var(--out)}#theme:hover svg{transform:rotate(40deg)}
+/* outil */
+#combos{padding-block:clamp(14px,2.4vw,30px) clamp(56px,7vw,96px)}
+.head{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:end;justify-content:space-between}
+legend{font-size:1rem;font-weight:500;margin-bottom:10px;padding:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px}
+label{position:relative;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+label input[type=radio]{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+label span{display:grid;place-items:center;transition:background-color .18s,color .18s,border-color .18s,transform .18s var(--out)}
+label:active span{transform:scale(.95)}
+.seg span{min-height:44px;padding:0 20px;border-radius:99px;font-weight:500;white-space:nowrap}
+.seg label:hover span{background:var(--wash)}
+input:checked+span,.seg label:hover input:checked+span{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;margin-top:clamp(24px,3.4vw,44px)}
+#dist{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+#dist span{height:58px;border:1px solid var(--line);border-radius:12px;font-size:1.2rem;font-weight:500;font-variant-numeric:tabular-nums}
+#dist label:hover span{border-color:var(--ink)}#dist .near span{background:var(--wash);border-color:transparent}
+#sit{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}#sit span{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-size:1rem}#sit label:hover span{border-color:var(--ink)}
+.res{margin-top:clamp(28px,3.6vw,48px);border-top:1px solid var(--ink);padding-top:22px}
+.res h2{font-size:clamp(2rem,3.4vw,2.8rem)}.res .lead{margin-top:6px}
+#chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;margin-top:26px}
+#chain li{position:relative;padding-top:4px}
+.ic{display:block;width:64px;height:64px;border-radius:50%}
+.top{display:flex;align-items:center;gap:12px}.top::after{content:"";flex:1;height:1px;background:var(--line);margin-right:-12px}#chain li:last-child .top::after{display:none}
+#chain b{display:block;font:400 1.75rem/1.05 var(--serif);margin-top:14px}
+#chain .pa{font-weight:600}#chain p{color:var(--mute);font-size:1rem;line-height:1.4;margin-top:4px}
+#chain .et{display:inline-block;margin-top:8px;font-size:.95rem;font-weight:500;line-height:1.3}
+#chain .et.boom{background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:99px}
+.end>*{min-width:0}.end{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:center;margin-top:30px}
+.dmg{font:400 clamp(4.2rem,8vw,6.4rem)/.8 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums;display:flex;align-items:baseline;gap:12px}.dmg small{font:500 1rem/1 var(--sans);letter-spacing:0}
+.end div{flex:1 1 320px}.end div p:first-child{font-weight:600;font-size:1.125rem}.end div p+p{color:var(--mute);margin-top:4px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.go li,.go~.end{animation:in .32s var(--out) both;animation-delay:calc(var(--i,4)*40ms)}
+/* contenus */
+#mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px}
+#mix li{display:flex;gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}#mix .ic{width:44px;height:44px}#mix .ic+.ic{margin-left:-12px;box-shadow:0 0 0 3px var(--paper)}#mix b{display:block;font:400 1.7rem/1.05 var(--serif)}#mix i{font-style:normal;color:var(--mute);font-size:1rem}
+.pair{display:flex;flex:none}
+.rules{columns:2;column-gap:clamp(32px,6vw,88px);margin-top:36px}.rules li{break-inside:avoid;padding:18px 0;border-top:1px solid var(--line)}.rules p,.cols p{color:var(--mute);margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:24px}
+.sub{margin-top:clamp(44px,5vw,72px)}.sub>h3,.gear h3{font:400 1.9rem/1.1 var(--serif)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(32px,6vw,96px);align-items:center}
+.calc{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}.calc label{display:grid;gap:8px;font-weight:500;flex:1 1 180px}
+.calc input{font:400 2.4rem/1 var(--serif);width:100%;height:72px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);transition:border-color .2s}.calc input:hover{border-color:var(--ink)}
+#verdict b{display:block;font:400 clamp(3rem,6vw,5rem)/.95 var(--serif)}#verdict span{display:block;margin-top:14px;max-width:46ch}#verdict i{font-style:normal;color:var(--mute)}
+.scroll{overflow-x:auto;margin-top:18px}table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:13px 18px 13px 0;border-bottom:1px solid var(--line);vertical-align:baseline;font-weight:400}thead th{color:var(--mute);font-size:1rem}tbody th{font-weight:600}tbody tr{transition:background-color .15s}tbody tr:hover{background:var(--wash)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.weak{font-weight:700}#mon{min-width:820px}
+.gear{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px clamp(32px,6vw,88px);margin-top:44px;align-items:start}
+.gear tbody th{color:var(--mute);font-weight:400;width:7.2em}.gear .tro tbody th{color:inherit;width:auto}
+.own{color:var(--mute);font-size:.95rem;white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:30px}.facts li{font:400 clamp(2.6rem,5vw,4rem)/1 var(--serif)}.facts span{display:block;font:400 1rem/1.4 var(--sans);color:var(--mute)}
+.todo li{padding:16px 0;border-top:1px solid var(--line)}.todo p{color:var(--mute);margin-top:3px}
+details{border-block:1px solid var(--line);margin-top:44px}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:64px;font-weight:600}summary::-webkit-details-marker{display:none}summary::after{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s var(--out);margin-right:6px}details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}summary:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}details>div{padding-bottom:28px;animation:in .3s var(--out)}
+.dark{background:var(--ink);color:var(--paper);position:relative;padding-bottom:40px;margin-bottom:9vw}.dark::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:6vw;background:var(--ink);clip-path:ellipse(58% 200% at 50% -100%)}
+.dark .lead{color:color-mix(in srgb,var(--paper) 72%,var(--ink))}
+.dark :focus-visible{outline-color:var(--paper)}
+.path{margin-top:44px;border-bottom:1px solid color-mix(in srgb,var(--paper) 24%,var(--ink))}
+.path a{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--paper) 24%,var(--ink));text-decoration:none}
+.path .name{font:400 clamp(2.4rem,5vw,4rem)/1 var(--serif);text-transform:uppercase;letter-spacing:-.015em;transition:transform .4s var(--out)}.path .lvl,.path .what{transition:opacity .3s}
+@media(hover:hover){.path a:hover .name{transform:translateX(18px)}.path:hover a:not(:hover) span{opacity:.62}}
+.lv{columns:2;column-gap:clamp(32px,6vw,88px);margin-top:20px}.lv li{break-inside:avoid;display:grid;grid-template-columns:4.2rem minmax(0,1fr);padding:15px 0;border-top:1px solid var(--line)}.lv b{font:400 2rem/1 var(--serif)}.lv p{color:var(--mute)}
+.src{color:var(--mute);font-size:.95rem;margin-top:30px;max-width:78ch}
+footer{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+@media(max-width:960px){.ask{grid-template-columns:minmax(0,1fr)}#chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}#chain li:nth-child(3) .top::after{margin-right:0}#mix{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.gear{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:16px}header{gap:10px;padding-block:8px}nav{gap:0 clamp(8px,3vw,18px)}nav a{font-size:.95rem}#sit{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut)}#sit label{flex:none}#sit span{white-space:nowrap}.ask{gap:16px;margin-top:20px}legend{margin-bottom:7px}h1{font-size:2.7rem}h1 em{display:inline}.facts{display:grid;grid-template-columns:repeat(4,auto);gap:16px 12px}.facts span{font-size:.95rem}#dist{grid-template-columns:repeat(var(--m),minmax(0,1fr))}#dist span{height:50px}
+.head{gap:18px}.seg{display:flex}.seg label{flex:1}.seg span{padding:0 8px}#sit span{padding:0 14px}
+#chain{display:block;margin-top:18px}#chain li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px;padding:13px 0;border-top:1px solid var(--line)}#chain li:first-child{border-top:0}.top{display:contents}.top::after{display:none}.ic{width:48px;height:48px}#chain .pa{position:absolute;right:0;top:18px}#chain .bd{grid-column:2;grid-row:1;padding-right:52px}#chain b{margin-top:0;font-size:1.6rem}#chain .et{margin-top:5px}
+.rules,.lv{columns:1}.cols,#mix{grid-template-columns:minmax(0,1fr)}.path a{grid-template-columns:minmax(0,1fr) auto}.path .name{grid-column:1/-1;grid-row:1}.dark{margin-bottom:14vw}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
+<a class="skip" href="#combos">Aller aux combos</a>
+<header class="wrap"><nav aria-label="Sections"><a href="#combos">Combos</a><a href="#regles">Règles</a><a href="#monstres">Monstres</a><a href="#stuff">Stuff</a><a href="#suite">Suite</a></nav>
+<button id="theme" type="button" aria-label="Passer en mode sombre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button></header>
 <main>
-<section class="band hero" id="combos">
-<nav aria-label="Sections"><a href="#combos">Combos</a><a href="#monstres">Monstres</a><a href="#stuff">Stuff</a><a href="#niveaux">Niveaux</a><a href="#suite">La suite</a></nav>
-<div class="top"><h1>Combos Huppermage</h1><div class="pa" role="group" aria-label="Tes PA"><button id="pa8" data-pa="8">8 PA</button><button id="pa9" data-pa="9">9 PA</button><button id="pa11" data-pa="11">11 PA</button></div></div>
-<div class="tool">
-<div id="cases" role="group" aria-label="Situation"></div>
-<div class="stage" aria-live="polite">
-<div><h2 id="t"></h2><p id="w"></p></div>
-<ol class="chain" id="chain"></ol>
-<div id="dist"><p style="font-weight:700;margin-bottom:8px">Distance de la cible, en cases</p><div class="range" id="range"></div></div>
-<div class="out"><p id="r"></p><p id="n"></p></div>
-</div></div>
+<section class="wrap" id="combos">
+<div class="head"><h1>Combos <em>huppermage</em></h1>
+<fieldset><legend>Tes PA</legend><div class="seg"><label><input type="radio" name="pa" value="8"><span>8 PA</span></label><label><input type="radio" name="pa" value="9"><span>9 PA</span></label><label><input type="radio" name="pa" value="11" checked><span>11 PA</span></label></div></fieldset></div>
+<form class="ask" autocomplete="off">
+<fieldset><legend>À combien de cases est ta cible ?</legend><div id="dist"></div></fieldset>
+<fieldset><legend>Son état</legend><div class="seg"><label><input type="radio" name="et" value="0" checked><span>Aucun</span></label><label><input type="radio" name="et" value="1"><span>Déjà en Terre</span></label></div></fieldset>
+<fieldset style="grid-column:1/-1"><legend>Ou une autre situation</legend><div id="sit"></div></fieldset>
+</form>
+<div class="res" aria-live="polite"><h2 id="t"></h2><p class="lead" id="w"></p>
+<ol id="chain"></ol>
+<div class="end"><p class="dmg" id="big"></p><div><p id="r"></p><p id="n"></p></div></div></div>
 </section>
-
-<section class="band">
+<section class="wrap" id="regles">
 <h2>Deux éléments, un effet</h2>
-<div class="grid" id="mix"></div>
-<p style="margin-top:24px">Chaque combinaison consomme les états de la cible et te donne +50 Puissance pendant 3 tours. Cycle Élémentaire fait tourner l'état dans cet ordre : Terre, Eau, Feu, Air, puis Terre.</p>
+<p class="lead">Chaque combinaison consomme les états de la cible et te donne +50 Puissance pendant 3 tours. Cycle fait tourner l’état dans cet ordre : Terre, Eau, Feu, Air, puis Terre.</p>
+<ul id="mix"></ul>
+<p class="src">Pour t’entraîner : Onde, Cycle, Onde donne Terre et Eau. Onde, Cycle, Cycle, Onde donne Terre et Feu.</p>
+<div class="sub"><h3>À savoir avant de lancer</h3><ul class="rules"><li><h3>Drain a besoin d’un état.</h3><p>Lance un sort élémentaire avant, et jamais juste après une combinaison.</p></li><li><h3>Drain et Cycle ne s’allongent pas.</h3><p>Drain reste à 4 cases et Cycle à 6, même avec plus de PO.</p></li><li><h3>Cycle est gratuit une fois par cible.</h3><p>Son PA est remboursé, mais il t’en faut 1 au moment de le lancer.</p></li><li><h3>Météore ne marche pas au contact.</h3><p>Il se lance 2 fois par tour, à 2 cases minimum, et repousse de 2 cases.</p></li><li><h3>Orage se lance une fois par tour.</h3><p>Portée : 4 cases plus ta PO, donc 9 avec 5 PO. Il touche en croix : la cible et les 4 cases autour.</p></li><li><h3>Relancer Drain ne cumule pas.</h3><p>Tu gardes +120 Force et la durée repart de zéro. Joue-le quand même pour ses dégâts et son soin.</p></li><li><h3>Surcharge Runique veut 3 runes.</h3><p>Elle frappe une fois par rune posée. Avec 2 runes, elle vaut une Onde.</p></li><li><h3>Polarité attire de 2 cases.</h3><p>Pour 1 PA, sur une cible en état Eau, à 3 cases maximum. Pratique avant Glacier.</p></li><li><h3>Un mur ajoute des dégâts.</h3><p>Orage et Météore poussent : colle la cible contre un obstacle.</p></li><li><h3>Les retraits peuvent être esquivés.</h3><p>Ne compte pas sur les PA et PM retirés pour survivre.</p></li></ul></div>
+<div class="sub"><h3>Ton Chevalier, à 7 PA</h3><div class="cols">
+<div><h4>À 5 cases ou plus</h4><p>Honsemotiv (2 PA), puis Tranchement (5 PA). Reste à 2 cases de lui pour recevoir le bonus de Puissance.</p></div>
+<div><h4>Au contact</h4><p>Boutonnière deux fois (6 PA), avec vol de vie.</p></div>
+<div><h4>À 2 ou 3 cases, en diagonale</h4><p>Octavarice (4 PA) pour l’attirer, puis Boutonnière (3 PA) si la cible arrive au contact.</p></div></div></div>
 </section>
-
-<section class="band soft">
-<div class="two">
-<div><h2>Avant de lancer</h2><ul>
-<li><b>Drain a besoin d'un état.</b> Lance un sort élémentaire avant, et jamais juste après une combinaison.</li>
-<li><b>Un même bonus ne se cumule pas.</b> Relancer Drain garde +120 Force et remet sa durée à zéro. Joue-le quand même pour ses dégâts et son soin.</li>
-<li><b>Cycle est gratuit une fois par cible.</b> Son PA est remboursé, mais il t'en faut 1 au moment de le lancer.</li>
-<li><b>Météore tape plus fort qu'Onde depuis le niveau 82.</b> Il se lance 2 fois par tour, à 2 cases minimum, et repousse de 2 cases.</li>
-<li><b>Orage se lance une seule fois par tour</b>, à 4 cases plus ta PO : 9 cases avec 5 PO. Il touche en croix : la cible et les 4 cases autour.</li>
-<li><b>Drain reste à 4 cases maximum</b>, et Cycle à 6 : ta PO ne les allonge pas.</li>
-<li><b>Surcharge Runique (3 PA) demande plusieurs runes.</b> Elle frappe une fois par rune posée : avec 2 runes elle vaut une Onde, à partir de 3 elle la dépasse. Elle est utile quand tes runes sont sur plusieurs cases.</li>
-<li><b>Polarité (1 PA)</b> attire de 2 cases une cible en état Eau, à 3 cases maximum. Pratique avant Glacier.</li>
-<li><b>Contre un mur</b>, Orage et Météore ajoutent des dégâts de poussée.</li>
-<li><b>Les retraits de PA et de PM peuvent être esquivés.</b> Ne compte pas dessus pour survivre.</li></ul></div>
-<div><h2>Ton Chevalier, à 7 PA</h2>
-<h3>Cible à 5 cases ou plus</h3><p>Honsemotiv (2 PA), puis Tranchement (5 PA). Reste à 2 cases de lui pour recevoir le bonus de Puissance.</p>
-<h3 style="margin-top:18px">Cible au contact</h3><p>Boutonnière deux fois (6 PA), avec vol de vie.</p>
-<h3 style="margin-top:18px">Cible à 2 ou 3 cases, en diagonale</h3><p>Octavarice (4 PA) pour l'attirer, puis Boutonnière (3 PA) si elle arrive au contact.</p></div>
-</div>
-<small>Enchaînements déduits des fiches de sorts, à valider en jeu. Dégâts estimés avant résistances. À 11 PA : sorts au niveau 85 et stuff Ouroboulos (environ 588 Force, 26 Puissance, 33 dommages Terre, 5 PO). À 8 et 9 PA : sorts au niveau 80 et ancien stuff (215 Force, environ 140 Puissance, 28 dommages, 1 PO). En cas d'écart, l'infobulle du jeu a raison. Sources : <a href="https://dofus-grimoire.fr/en/classes/huppermage/">Dofus Grimoire</a> (3.8), <a href="https://backfromafk.com/classes/huppermage/">Back from AFK</a> (3.7), <a href="https://www.gamosaurus.com/jeux/dofus/dofus-guide-du-chevalier-dastrub-compagnon">Gamosaurus</a> pour le Chevalier.</small>
+<section class="wrap" id="monstres">
+<div class="split"><div><h2>Terre ou Eau ?</h2><p class="lead">Survole le monstre en jeu, puis entre ses deux résistances. Un nombre négatif veut dire qu’il craint l’élément.</p>
+<div class="calc"><label for="rt">Résistance Terre, en %<input id="rt" name="rt" type="number" value="42" min="-100" max="100" autocomplete="off"></label><label for="re">Résistance Eau, en %<input id="re" name="re" type="number" value="-12" min="-100" max="100" autocomplete="off"></label></div></div>
+<p id="verdict" aria-live="polite"></p></div>
+<div class="sub"><h3>Monstres déjà notés</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Résistances des monstres"><table id="mon"><thead><tr><th scope="col">Monstre</th><th scope="col">À jouer</th><th scope="col">Terre %</th><th scope="col">Feu %</th><th scope="col">Eau %</th><th scope="col">Air %</th><th scope="col">PV</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Wabbit Squelette agressif</th><td>Eau</td><td class="num">42</td><td class="num">12</td><td class="num weak">−12</td><td class="num">17</td><td class="num">610</td><td>Vu en jeu</td></tr><tr><th scope="row">Tofukaz</th><td>Terre</td><td class="num weak">−27 à −19</td><td class="num">6 à 10</td><td class="num weak">−14 à −6</td><td class="num">11 à 15</td><td class="num">250 à 340</td><td>Guides</td></tr><tr><th scope="row">Tofoune</th><td>Terre</td><td class="num weak">−14 à −6</td><td class="num">11 à 15</td><td class="num">12 à 20</td><td class="num weak">−27 à −19</td><td class="num">320 à 450</td><td>Guides</td></tr><tr><th scope="row">Tofu Noir</th><td>Terre</td><td class="num">12 à 20</td><td class="num weak">−27 à −19</td><td class="num">6 à 10</td><td class="num weak">−14 à −6</td><td class="num">300 à 420</td><td>Guides</td></tr><tr><th scope="row">Tofu Ventripotent</th><td>Terre, à vérifier</td><td class="num">6 à 10</td><td class="num">?</td><td class="num">?</td><td class="num">12 à 20</td><td class="num">710 à 970</td><td>Guides</td></tr><tr><th scope="row">Batofu</th><td>Terre</td><td class="num">9</td><td class="num weak">−25</td><td class="num weak">−15</td><td class="num">36 à 37</td><td class="num">1000</td><td>Guides</td></tr></tbody></table></div>
+<p class="src">En gras, les éléments que le monstre craint. Les chiffres marqués « Guides » viennent de sites qui décrivent peut-être une autre version du jeu : contrôle-les en survolant le monstre.</p></div>
 </section>
-<section class="band" id="monstres">
-<h2>Terre ou Eau ?</h2>
-<p>Survole le monstre en jeu, puis entre ses deux résistances. Un nombre négatif veut dire qu'il craint l'élément. Le calcul suit le bouton de PA choisi en haut.</p>
-<div class="calc"><label for="rt">Résistance Terre, en %<input id="rt" type="number" value="42" min="-100" max="100"></label><label for="re">Résistance Eau, en %<input id="re" type="number" value="-12" min="-100" max="100"></label></div>
-<p id="verdict" aria-live="polite"></p>
-<h3 style="margin-top:30px">Monstres déjà notés</h3>
-<div class="scroll wide" tabindex="0" role="region" aria-label="Résistances des monstres"><table><thead><tr><th>Monstre</th><th>PV</th><th>Terre %</th><th>Feu %</th><th>Eau %</th><th>Air %</th><th>Source</th><th>À jouer</th></tr></thead><tbody><tr><td><b>Wabbit Squelette agressif</b></td><td>610</td><td>42</td><td>12</td><td>-12</td><td>17</td><td>Vu en jeu</td><td><b>Eau</b></td></tr><tr><td><b>Tofukaz</b></td><td>250 à 340</td><td>-27 à -19</td><td>6 à 10</td><td>-14 à -6</td><td>11 à 15</td><td>Guides</td><td><b>Terre</b></td></tr><tr><td><b>Tofoune</b></td><td>320 à 450</td><td>-14 à -6</td><td>11 à 15</td><td>12 à 20</td><td>-27 à -19</td><td>Guides</td><td><b>Terre</b></td></tr><tr><td><b>Tofu Noir</b></td><td>300 à 420</td><td>12 à 20</td><td>-27 à -19</td><td>6 à 10</td><td>-14 à -6</td><td>Guides</td><td><b>Terre</b></td></tr><tr><td><b>Tofu Ventripotent</b></td><td>710 à 970</td><td>6 à 10</td><td>?</td><td>?</td><td>12 à 20</td><td>Guides</td><td><b>Terre, à vérifier</b></td></tr><tr><td><b>Batofu</b></td><td>1000</td><td>9</td><td>-25</td><td>-15</td><td>36 à 37</td><td>Guides</td><td><b>Terre</b></td></tr></tbody></table></div>
-<small>Les chiffres marqués « Guides » viennent de sites qui décrivent peut-être une autre version du jeu. Contrôle-les en survolant le monstre.</small>
+<section class="wrap" id="stuff">
+<h2>Ton stuff à 11 PA</h2>
+<p class="lead">Panoplie <a href="https://dofusdb.fr/fr/database/item-sets/420">Ouroboulos</a>, avec des jets moyens et ta Dragodinde Pourpre montée au maximum. Calculé avec DofusDB, pas encore testé en jeu.</p>
+<ul class="facts"><li>11<span>PA</span></li><li>4<span>PM</span></li><li>5<span>PO</span></li><li>588<span>Force</span></li><li>26<span>Puissance</span></li><li>33<span>dommages Terre</span></li><li>1260<span>PV</span></li></ul>
+<div class="gear"><div><h3>Équipement</h3><div class="scroll"><table><thead><tr><th scope="col">Emplacement</th><th scope="col">Objet</th><th scope="col">Niveau</th></tr></thead><tbody><tr><th scope="row">Amulette</th><td><a href="https://dofusdb.fr/fr/database/item/9154">Amublop Reinette Royale</a></td><td class="num">80</td></tr><tr><th scope="row">Arme</th><td><a href="https://dofusdb.fr/fr/database/item/7202">Sabre Sandanwa</a></td><td class="num">83</td></tr><tr><th scope="row">Anneau</th><td><a href="https://dofusdb.fr/fr/database/item/18424">Anneau Ouroboulos</a></td><td class="num">80</td></tr><tr><th scope="row">Anneau</th><td><a href="https://dofusdb.fr/fr/database/item/2469">Gelano</a> <span class="own">tu l’as</span></td><td class="num">60</td></tr><tr><th scope="row">Bottes</th><td><a href="https://dofusdb.fr/fr/database/item/18425">Bottes Ouroboulos</a></td><td class="num">83</td></tr><tr><th scope="row">Cape</th><td><a href="https://dofusdb.fr/fr/database/item/18423">Cape Ouroboulos</a></td><td class="num">78</td></tr><tr><th scope="row">Ceinture</th><td><a href="https://dofusdb.fr/fr/database/item/2369">Puissante Ceinture Fulgurante</a></td><td class="num">80</td></tr><tr><th scope="row">Bouclier</th><td><a href="https://dofusdb.fr/fr/database/item/18663">Bouclier Terrdala</a></td><td class="num">75</td></tr><tr><th scope="row">Coiffe</th><td><a href="https://dofusdb.fr/fr/database/item/2531">Caracoiffe</a> <span class="own">tu l’as</span></td><td class="num">60</td></tr><tr><th scope="row">Monture</th><td>Dragodinde Pourpre <span class="own">tu l’as</span></td><td class="num">60</td></tr></tbody></table></div></div>
+<div><h3>Trophées</h3><div class="scroll"><table class="tro"><thead><tr><th scope="col">Trophée, niveau 50</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><a href="https://dofusdb.fr/fr/database/item/16336">Observateur</a></th><td>+2 PO</td></tr><tr><th scope="row"><a href="https://dofusdb.fr/fr/database/item/13831">Examinateur</a></th><td>+1 PO</td></tr><tr><th scope="row"><a href="https://dofusdb.fr/fr/database/item/16194">Enragé mineur</a></th><td>+30 Force</td></tr><tr><th scope="row"><a href="https://dofusdb.fr/fr/database/item/13757">Forcené mineur</a></th><td>+30 Force, −50 Vitalité</td></tr><tr><th scope="row"><a href="https://dofusdb.fr/fr/database/item/16252">Dévastateur Terre mineur</a></th><td>+6 dommages Terre</td></tr><tr><th scope="row"><a href="https://dofusdb.fr/fr/database/item/13772">Saccageur Terre mineur</a></th><td>+6 dommages Terre, −3 % critique</td></tr></tbody></table></div></div></div>
+<div class="sub"><ul class="rules todo"><li><h3>Teste avant de tout acheter</h3><p>Équipe les trois pièces Ouroboulos et Enragé mineur, sans autre panoplie. Si le trophée reste actif, achète le reste.</p></li><li><h3>Reste à 11 PA maximum</h3><p>La Caracoiffe et la ceinture demandent moins de 12 PA.</p></li><li><h3>Tes points au niveau 85</h3><p>200 en Force (300 points), puis tout le reste en Vitalité. Au-delà de 200, un point de Force en coûte 3.</p></li><li><h3>D’où il vient</h3><p>De ce <a href="https://www.dofusbook.net/desktop/fr/equipement/23672670-terre-lvl-83---10-pa---4-pm---6-po/objets">stuff de Skyzio sur DofusBook</a>, avec une autre ceinture, un autre bouclier et ta Dragodinde.</p></li></ul></div>
+<details><summary>Ancien stuff, à 9 PA</summary><div><p>9 PA, 4 PM, 215 Force, 139 Puissance, 27 dommages, environ 1300 PV, avant les trophées. Vérifie ta PO en jeu : les combos comptent 1 PO, mais DofusDB en donne 2 : une sur l’Anneau Poli, une avec le bonus Kidorteau et Anneau Poli.</p>
+<div class="gear" style="margin-top:20px"><div class="scroll"><table><tbody><tr><th scope="row">Coiffe</th><td>Caracoiffe</td><td class="num">60</td></tr><tr><th scope="row">Cape</th><td>Vegacape</td><td class="num">56</td></tr><tr><th scope="row">Amulette</th><td>Amulette du Kam Assutra</td><td class="num">43</td></tr><tr><th scope="row">Anneaux</th><td>Gelano et Anneau Poli</td><td class="num">60 et 66</td></tr><tr><th scope="row">Ceinture et bottes</th><td>Panoplie du Directeur Grunob</td><td class="num">42</td></tr><tr><th scope="row">Arme</th><td>Kidorteau</td><td class="num">77</td></tr><tr><th scope="row">Bouclier</th><td>Bouclier du Chafer fantassin</td><td class="num">35</td></tr></tbody></table></div>
+<div><h4>Trophées de ce stuff</h4><ul><li><a href="https://dofusdb.fr/fr/database/item/13831">Examinateur</a> : +1 PO</li><li><a href="https://dofusdb.fr/fr/database/item/13757">Forcené mineur</a> : +30 Force, −50 Vitalité</li><li><a href="https://dofusdb.fr/fr/database/item/13772">Saccageur Terre mineur</a> : +6 dommages Terre, −3 % critique</li><li><a href="https://dofusdb.fr/fr/database/item/13826">Robuste mineur</a> : +20 Puissance, −3 % critique</li><li><a href="https://dofusdb.fr/fr/database/item/12722">Furibond mineur</a> : +15 Force, +1 % critique</li></ul><p style="margin-top:10px">Évite les trophées « Bonus de panoplies &lt; 2 » : ce stuff a déjà deux bonus de panoplie.</p><p style="margin-top:10px">Inspiré du <a href="https://www.dofusbook.net/desktop/fr/equipement/21881786-db/objets">stuff multi 77 sur DofusBook</a>, avec une répartition Terre.</p></div></div></div></details>
 </section>
-
-<section class="band soft" id="stuff">
-<h2>Ton stuff</h2>
-<div class="two"><div><h3>Ancien stuff, à 9 PA</h3><div class='scroll'><table><thead><tr><th>Emplacement</th><th>Objet</th><th>Niveau</th></tr></thead><tbody><tr><td>Coiffe</td><td>Caracoiffe</td><td>60</td></tr><tr><td>Cape</td><td>Vegacape</td><td>56</td></tr><tr><td>Amulette</td><td>Amulette du Kam Assutra</td><td>43</td></tr><tr><td>Anneaux</td><td>Gelano et Anneau Poli</td><td>60 et 66</td></tr><tr><td>Ceinture et bottes</td><td>Panoplie du Directeur Grunob</td><td>42</td></tr><tr><td>Arme</td><td>Kidorteau</td><td>77</td></tr><tr><td>Bouclier</td><td>Bouclier du Chafer fantassin</td><td>35</td></tr></tbody></table></div></div>
-<div><h3>Trophées de l'ancien stuff</h3><div class='scroll'><table><thead><tr><th>Trophée, niveau 50</th><th>Effet</th></tr></thead><tbody><tr><td><a href="https://dofusdb.fr/fr/database/item/13831">Examinateur</a></td><td>+1 PO</td></tr><tr><td><a href="https://dofusdb.fr/fr/database/item/13757">Forcené mineur</a></td><td>+30 Force, -50 Vitalité</td></tr><tr><td><a href="https://dofusdb.fr/fr/database/item/13772">Saccageur Terre mineur</a></td><td>+6 dommages Terre, -3 % critique</td></tr><tr><td><a href="https://dofusdb.fr/fr/database/item/13826">Robuste mineur</a></td><td>+20 Puissance, -3 % critique</td></tr><tr><td><a href="https://dofusdb.fr/fr/database/item/12722">Furibond mineur</a></td><td>+15 Force, +1 % critique</td></tr></tbody></table></div><p style="margin-top:14px">Évite les trophées « Bonus de panoplies &lt; 2 » : ce stuff a déjà deux bonus de panoplie.</p></div>
-<div><h3>Points au niveau 85</h3><p>200 en Force (300 points), puis tout le reste en Vitalité. Au-delà de 200, un point de Force en coûte 3.</p></div>
-<div><h3>Ce que ça donne</h3><p>9 PA, 4 PM, 215 Force, 139 Puissance, 27 dommages, environ 1300 PV, avant les trophées.</p><p style="margin-top:10px"><b>Vérifie ta PO en jeu.</b> Les combos comptent 1 PO, mais DofusDB en donne 2 : une sur l'Anneau Poli, une avec le bonus Kidorteau et Anneau Poli.</p></div>
-<div><h3>Stuff à 11 PA : <a href="https://dofusdb.fr/fr/database/item-sets/420">Ouroboulos</a></h3><div class="scroll"><table><thead><tr><th>Emplacement</th><th>Objet</th><th>Niveau</th></tr></thead><tbody><tr><td>Amulette</td><td><a href="https://dofusdb.fr/fr/database/item/9154">Amublop Reinette Royale</a></td><td>80</td></tr><tr><td>Arme</td><td><a href="https://dofusdb.fr/fr/database/item/7202">Sabre Sandanwa</a></td><td>83</td></tr><tr><td>Anneaux</td><td><a href="https://dofusdb.fr/fr/database/item/18424">Anneau Ouroboulos</a> et <a href="https://dofusdb.fr/fr/database/item/2469">Gelano</a></td><td>80 et 60</td></tr><tr><td>Bottes</td><td><a href="https://dofusdb.fr/fr/database/item/18425">Bottes Ouroboulos</a></td><td>83</td></tr><tr><td>Cape</td><td><a href="https://dofusdb.fr/fr/database/item/18423">Cape Ouroboulos</a></td><td>78</td></tr><tr><td>Ceinture</td><td><a href="https://dofusdb.fr/fr/database/item/2369">Puissante Ceinture Fulgurante</a></td><td>80</td></tr><tr><td>Bouclier</td><td><a href="https://dofusdb.fr/fr/database/item/18663">Bouclier Terrdala</a></td><td>75</td></tr><tr><td>Coiffe</td><td><a href="https://dofusdb.fr/fr/database/item/2531">Caracoiffe</a>, à garder</td><td>60</td></tr><tr><td>Monture</td><td>Dragodinde Pourpre, à garder</td><td>60</td></tr><tr><td>Trophées</td><td><a href="https://dofusdb.fr/fr/database/item/16336">Observateur</a>, <a href="https://dofusdb.fr/fr/database/item/13831">Examinateur</a>, <a href="https://dofusdb.fr/fr/database/item/16194">Enragé mineur</a>, <a href="https://dofusdb.fr/fr/database/item/13757">Forcené mineur</a>, <a href="https://dofusdb.fr/fr/database/item/16252">Dévastateur Terre mineur</a>, <a href="https://dofusdb.fr/fr/database/item/13772">Saccageur Terre mineur</a></td><td>50</td></tr></tbody></table></div></div>
-<div><h3>Ce que ça donne</h3><p>11 PA, 4 PM, 5 PO, environ 588 Force, 26 Puissance, 33 dommages Terre et 1260 PV, avec des jets moyens.</p><p style="margin-top:10px"><b>Teste avant de tout acheter.</b> Équipe les trois pièces Ouroboulos et Enragé mineur, sans autre panoplie. Si le trophée reste actif, achète le reste.</p><p style="margin-top:10px"><b>Reste à 11 PA maximum.</b> La Caracoiffe et la ceinture demandent moins de 12 PA.</p><p style="margin-top:10px">Il est tiré de ce <a href="https://www.dofusbook.net/desktop/fr/equipement/23672670-terre-lvl-83---10-pa---4-pm---6-po/objets">stuff de Skyzio sur DofusBook</a>, avec une autre ceinture, un autre bouclier et ta Dragodinde.</p></div></div>
-<small>Ancien stuff inspiré de <a href="https://www.dofusbook.net/desktop/fr/equipement/21881786-db/objets">Stuff multi 77 sur DofusBook</a>, avec une répartition Terre. Stuff à 11 PA : calculé avec les statistiques de <a href="https://dofusdb.fr">DofusDB</a> (3.8), Dragodinde montée au maximum, avant résistances. Non testé en jeu.</small>
-</section>
-
-<section class="band" id="niveaux">
-<h2>Ce qui change par niveau</h2>
-<div class="lv"><b class="n">55</b><div><p><b>Onde, Drain, Cycle, Météore</b></p><p>Glacier arrive : lance-le quand plusieurs ennemis sont à 3 cases ou moins.</p></div></div><div class="lv"><b class="n">65</b><div><p><b>Onde, Drain, Orage</b></p><p>Orage devient ton plus gros sort Terre.</p></div></div><div class="lv"><b class="n">67</b><div><p><b>Onde, Drain, Orage</b></p><p>Onde passe au rang 2 et dépasse Météore.</p></div></div><div class="lv"><b class="n">70</b><div><p><b>Stalagmite, Éther, Bouclier Élémentaire</b></p><p>Bouclier Élémentaire : +20 % de résistance, pour les tours dangereux.</p></div></div><div class="lv"><b class="n">75</b><div><p><b>Polarité</b></p><p>Pour 1 PA, elle attire une cible en état Eau et l'amène dans ton Glacier.</p></div></div><div class="lv"><b class="n">77</b><div><p><b>Drain, Cycle, Orage, Onde</b></p><p>Drain passe au rang 2 et vole 120 Force. C'est ton combo en boucle.</p></div></div><div class="lv"><b class="n">80</b><div><p><b>Mêmes combos</b></p><p>Surcharge Runique arrive, à garder pour les tours avec 3 runes ou plus. Garde tes kamas pour le stuff à 11 PA du niveau 83.</p></div></div><div class="lv"><b class="n">82</b><div><p><b>Onde, Drain, Orage</b></p><p>Météore passe au rang 2 et redevient meilleur qu'Onde, entre 2 et 6 cases, si tu acceptes de repousser la cible.</p></div></div><div class="lv"><b class="n">83</b><div><p><b>Onde, Drain, Cycle, Météore, Météore</b></p><p>Le stuff Ouroboulos devient portable en entier, avec 11 PA et 5 PO.</p></div></div><div class="lv"><b class="n">85</b><div><p><b>Mêmes combos</b></p><p>Propagation arrive : pour 1 PA, elle étend l'état de la cible aux ennemis proches.</p></div></div><div class="lv"><b class="n">92</b><div><p><b>Drain, Cycle, Orage, Onde</b></p><p>Cycle se lance 3 fois par tour.</p></div></div><div class="lv"><b class="n">100</b><div><p><b>Mêmes combos</b></p><p>Les trophées mineurs laissent la place aux versions normales, deux fois plus fortes.</p></div></div><div class="lv"><b class="n">110</b><div><p><b>Lances Telluriques, Braise, Cataracte, Vague Céleste</b></p><p>Tu as les quatre sorts à double frappe : le multi-élément devient intéressant, si ton équipement suit. Cet enchaînement demande 12 PA.</p></div></div>
-</section>
-
-<section class="band soft" id="suite">
+<section class="dark" id="suite"><div class="wrap">
 <h2>La suite de ton aventure</h2>
-<div class="two"><div><h3>Maintenant, jusqu'au niveau 90</h3><ul><li><b>Achète le <a href="#stuff">stuff Ouroboulos</a></b>, puis garde-le jusqu'au niveau 100 environ.</li><li><b>Avance les quêtes</b> Dofus Cawotte, Dokoko, Tour du Monde et Tornade des Donjons.</li><li><b>Reste Terre.</b> Le multi-élément demande un autre stuff.</li><li><b>Garde tes kamas</b> pour les paliers 100 et 150.</li></ul></div>
-<div><h3>Combinaisons à travailler</h3><p>Deux éléments différents sur une même cible donnent un bonus, plus 50 Puissance pour toi.</p><div class="scroll"><table><thead><tr><th>Ce que tu joues</th><th>Effet sur la cible</th></tr></thead><tbody><tr><td>Onde, Cycle, Onde</td><td>Terre et Eau : -3 PM</td></tr><tr><td>Onde, Cycle, Cycle, Onde</td><td>Terre et Feu : +15 % de dégâts subis</td></tr></tbody></table></div></div>
-<div><h3>Sorts à attendre</h3><div class="scroll"><table><thead><tr><th>Niveau</th><th>Sort</th><th>Pourquoi</th></tr></thead><tbody><tr><td>90</td><td>Supernova</td><td>Frappe dans deux éléments</td></tr><tr><td><b>105</b></td><td><b>Lances Telluriques</b></td><td>Deux frappes Terre en un sort</td></tr><tr><td><b>115</b></td><td><b>Manifestation</b></td><td>Repousse un groupe, ou te téléporte sur une rune Feu</td></tr><tr><td>145</td><td>Astéroïde</td><td>Te fait reculer de ta cible</td></tr><tr><td>155</td><td>Empreinte</td><td>Pose une rune sur une case vide</td></tr><tr><td>170</td><td>Brèche</td><td>Sort Terre à 2 PA, sans ligne de vue</td></tr></tbody></table></div></div>
-<div><h3>Quand changer de stuff</h3><div class="scroll"><table><thead><tr><th>Niveau</th><th>Stuff Terre</th><th>Ce qu'il donne</th></tr></thead><tbody><tr><td>80 à 104</td><td>Garde ton <a href="#stuff">stuff Ouroboulos</a></td><td>11 PA, 4 PM, 5 PO</td></tr><tr><td>105</td><td><a href="https://www.dofusbook.net/desktop/fr/equipement/18182502-terre-lvl-105---12-pa---5-pm---6-po/objets">Rat Noir</a></td><td>12 PA, 5 PM, 6 PO</td></tr><tr><td>143</td><td><a href="https://www.dofusbook.net/desktop/fr/equipement/18641566-terre-lvl-143---12-pa---5-pm---6-po/objets">Meulou</a></td><td>12 PA, 5 PM, 6 PO</td></tr><tr><td>167</td><td><a href="https://www.dofusbook.net/desktop/fr/equipement/23691504-terre-lvl-167---12-pa---5-pm---6-po/objets">Obsidiantre</a></td><td>12 PA, 5 PM, 6 PO</td></tr><tr><td>198</td><td><a href="https://www.dofusbook.net/desktop/fr/equipement/23694364-terre-lvl-198---12-pa---5-pm---6-po/objets">Brouce</a></td><td>12 PA, 5 PM, 6 PO</td></tr></tbody></table></div><p style="margin-top:14px">Pour les autres niveaux : <a href="https://www.dofusbook.net/fr/membre/5998-skyzio/equipements?folder=1751376">bibliothèque DofusBook de Skyzio</a>.</p><p style="margin-top:10px">Au niveau 130, le guide recommande aussi <a href="https://dofusdb.fr/fr/database/item/17451">L'Élémenture</a>, la ceinture de classe.</p><p style="margin-top:10px">Du niveau 90 au 130, il y a plus de combats de quête en solo : Contribution sur un état Feu te donne un bouclier.</p></div></div>
-<small>Conseils résumés du <a href="https://docs.google.com/document/d/1dF_McTvMunfBsjwFrK3ec5ULNKmbQE5jXbyzMmLE73s/edit?tab=t.0">tutoriel Huppermage de Skyzio</a>, à jour pour la 3.7. Niveaux des sorts vérifiés en 3.8 sur <a href="https://dofusdb.fr">DofusDB</a>. Les stuffs à partir du niveau 105 sont ceux de Skyzio sur DofusBook, avec une Dragodinde Ivoire et Pourpre. Ils n'ont pas été comparés à d'autres.</small>
-<small>Site personnel, non officiel. Dofus est une marque d'Ankama.</small>
+<p class="lead">Reste Terre, garde le stuff Ouroboulos jusqu’au niveau 104 et tes kamas pour les paliers 100, 105 et 150. En attendant, avance les quêtes Dofus Cawotte, Dokoko, Tour du Monde et Tornade des Donjons.</p>
+<ul class="path"><li><a href="#stuff"><span class="lvl">Niveau 80 à 104</span><span class="name">Ouroboulos</span><span class="what">11 PA, 4 PM, 5 PO</span></a></li><li><a href="https://www.dofusbook.net/desktop/fr/equipement/18182502-terre-lvl-105---12-pa---5-pm---6-po/objets"><span class="lvl">Niveau 105</span><span class="name">Rat Noir</span><span class="what">12 PA, 5 PM, 6 PO</span></a></li><li><a href="https://www.dofusbook.net/desktop/fr/equipement/18641566-terre-lvl-143---12-pa---5-pm---6-po/objets"><span class="lvl">Niveau 143</span><span class="name">Meulou</span><span class="what">12 PA, 5 PM, 6 PO</span></a></li><li><a href="https://www.dofusbook.net/desktop/fr/equipement/23691504-terre-lvl-167---12-pa---5-pm---6-po/objets"><span class="lvl">Niveau 167</span><span class="name">Obsidiantre</span><span class="what">12 PA, 5 PM, 6 PO</span></a></li><li><a href="https://www.dofusbook.net/desktop/fr/equipement/23694364-terre-lvl-198---12-pa---5-pm---6-po/objets"><span class="lvl">Niveau 198</span><span class="name">Brouce</span><span class="what">12 PA, 5 PM, 6 PO</span></a></li></ul>
+<p class="lead">Pour les autres niveaux : <a href="https://www.dofusbook.net/fr/membre/5998-skyzio/equipements?folder=1751376">bibliothèque DofusBook de Skyzio</a>.</p>
+</div></section>
+<section class="wrap" id="niveaux">
+<h2>Ce qui change par niveau</h2>
+<p class="lead">Du niveau 90 au 130, il y a plus de combats de quête en solo : Contribution sur un état Feu te donne un bouclier.</p>
+<ol class="lv" style="margin-top:36px"><li><b>85</b><div><h4>Propagation</h4><p>Pour 1 PA, elle étend l’état de la cible aux ennemis proches.</p></div></li><li><b>90</b><div><h4>Supernova</h4><p>Frappe dans deux éléments.</p></div></li><li><b>92</b><div><h4>Cycle, rang 2</h4><p>Il se lance 3 fois par tour, toujours avec Drain, Cycle, Orage, Onde.</p></div></li><li><b>100</b><div><h4>Trophées normaux</h4><p>Deux fois plus forts que les mineurs.</p></div></li><li><b>105</b><div><h4>Lances Telluriques</h4><p>Deux frappes Terre en un seul sort.</p></div></li><li><b>110</b><div><h4>Onde Céleste</h4><p>Avec Lances Telluriques, Braise et Cataracte, tu as les quatre sorts à double frappe : le multi-élément devient possible, avec un autre stuff et 12 PA.</p></div></li><li><b>115</b><div><h4>Manifestation</h4><p>Repousse un groupe, ou te téléporte sur une rune Feu.</p></div></li><li><b>130</b><div><h4>L’Élémenture</h4><p>La <a href="https://dofusdb.fr/fr/database/item/17451">ceinture de classe</a>, recommandée par le guide.</p></div></li><li><b>145</b><div><h4>Astéroïde</h4><p>Te fait reculer de ta cible.</p></div></li><li><b>150</b><div><h4>Trophées majeurs</h4><p>Un gros gain sans refaire tout le stuff.</p></div></li><li><b>155</b><div><h4>Empreinte</h4><p>Pose une rune sur une case vide.</p></div></li><li><b>170</b><div><h4>Brèche</h4><p>Sort Terre à 2 PA, sans ligne de vue.</p></div></li></ol>
+<details><summary>Niveaux déjà passés, du 55 au 83</summary><div><ol class="lv"><li><b>55</b><div><h4>Glacier</h4><p>Lance-le quand plusieurs ennemis sont à 3 cases ou moins. Combo : Onde, Drain, Cycle, Météore.</p></div></li><li><b>65</b><div><h4>Orage</h4><p>Il devient ton plus gros sort Terre. Combo : Onde, Drain, Orage.</p></div></li><li><b>67</b><div><h4>Onde, rang 2</h4><p>Elle dépasse Météore. Le combo reste Onde, Drain, Orage.</p></div></li><li><b>70</b><div><h4>Bouclier Élémentaire</h4><p>+20 % de résistance, pour les tours dangereux. Combo : Stalagmite, Éther, Bouclier.</p></div></li><li><b>75</b><div><h4>Polarité</h4><p>Pour 1 PA, elle attire une cible en état Eau vers ton Glacier.</p></div></li><li><b>77</b><div><h4>Drain, rang 2</h4><p>Il vole 120 Force. Combo en boucle : Drain, Cycle, Orage, Onde.</p></div></li><li><b>80</b><div><h4>Surcharge Runique</h4><p>À garder pour les tours avec 3 runes ou plus.</p></div></li><li><b>82</b><div><h4>Météore, rang 2</h4><p>Il redevient meilleur qu’Onde, entre 2 et 6 cases, si tu acceptes de repousser la cible.</p></div></li><li><b>83</b><div><h4>Stuff Ouroboulos</h4><p>Portable en entier, avec 11 PA et 5 PO. Combo : Onde, Drain, Cycle, Météore, Météore.</p></div></li></ol></div></details>
 </section>
 </main>
+<footer><div class="wrap"><div>
+<p>Enchaînements déduits des fiches de sorts, à valider en jeu. Dégâts estimés avant résistances. À 11 PA : sorts au niveau 85 et stuff Ouroboulos. À 8 et 9 PA : sorts au niveau 80 et ancien stuff. En cas d’écart, l’infobulle du jeu a raison. Les stuffs à partir du niveau 105 sont ceux de Skyzio, avec une Dragodinde Ivoire et Pourpre, et n’ont pas été comparés à d’autres.</p>
+<p style="margin-top:12px">Sources : <a href="https://dofusdb.fr">DofusDB</a> (3.8), <a href="https://docs.google.com/document/d/1dF_McTvMunfBsjwFrK3ec5ULNKmbQE5jXbyzMmLE73s/edit?tab=t.0">tutoriel Huppermage de Skyzio</a> (3.7), <a href="https://dofus-grimoire.fr/en/classes/huppermage/">Dofus Grimoire</a> (3.8), <a href="https://backfromafk.com/classes/huppermage/">Back from AFK</a> (3.7), <a href="https://www.gamosaurus.com/jeux/dofus/dofus-guide-du-chevalier-dastrub-compagnon">Gamosaurus</a> pour le Chevalier.</p></div>
+<p>Site personnel, non officiel. Dofus est une marque d’Ankama.</p></div></footer>
 <script>
 {
 const G={terre:'<path d="M22 66 42 32l10 15 7-10 19 29z"/>',feu:'<path d="M51 24c4 13 19 19 19 34a20 20 0 0 1-40 0c0-9 6-13 9-21 4 4 5 7 6 10 5-6 7-14 6-23z"/>',eau:'<path d="M50 24c11 15 18 24 18 34a18 18 0 0 1-36 0c0-10 7-19 18-34z"/>',air:'<path d="M26 42h32a8 8 0 1 0-8-8M26 53h44a9 9 0 1 1-9 9M26 64h20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',neutre:'<path d="M32 50a18 18 0 0 1 32-11M68 50a18 18 0 0 1-32 11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M69 28v16H53zM31 72V56h16z"/>'};
-const rune=(e,pa)=>`<svg class="rune" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 91 26v48L50 97 9 74V26z" fill="var(--${e})"/><path d="M50 11 84 30v40L50 89 16 70V30z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><g fill="#fff">${G[e]}</g>${pa?`<circle cx="82" cy="18" r="16" fill="#fff"/><text x="82" y="25" text-anchor="middle" font-size="20" font-weight="800" fill="#2a1230" font-family="Baloo 2,sans-serif">${pa}</text>`:''}</svg>`;
+const ic=e=>`<svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="var(--${e})"/><g fill="#fff">${G[e]}</g></svg>`;
 const S={O:['Onde Sismique','terre',3],M:['Météore','terre',3],L:['Lance-flamme','feu',3],St:['Stalagmite','eau',3],E:['Éther','air',3],D:['Drain','neutre',2],C:['Cycle','neutre',0],B:['Bouclier Élémentaire','neutre',2],Cy:['Cycle','neutre',1],Co:['Contribution','neutre',2],R:['Runification','neutre',2],G:['Glacier','eau',4],Or:['Orage','terre',4]};
 const T='État Terre',W='État Eau',F='État Feu',A='État Air';
 const st=(k,s,t,b)=>({k,s,t,b});
 const both=x=>({8:x,9:x});
 const C=[
 {h:'Ton tour 1',b:'À 4 cases ou moins',w:'Ton tour 1 idéal, sur une cible sans état.',g:[1,4],
- 9:[[st('O','Terre, -2 PM',T),st('D','+120 Force pour toi',T),st('Or','Croix de 1, repousse de 1',T)],'Environ 420 dégâts, jusqu\'à -2 PM. La cible reste en Terre.','Au tour suivant, joue « Cible déjà en Terre ». Pour retirer 3 PM de plus, ajoute Cycle juste avant Orage, mais la cible finira sans état.'],
- 8:[[st('O','Terre, -2 PM',T),st('D','+120 Force pour toi',T),st('O','Terre, -2 PM',T)],'Environ 395 dégâts, jusqu\'à -4 PM. La cible reste en Terre.','Au tour suivant, joue « Cible déjà en Terre ».']},
+ 9:[[st('O','Terre, -2 PM',T),st('D','+120 Force pour toi',T),st('Or','Croix de 1, repousse de 1',T)],'Environ 420 dégâts, jusqu\'à -2 PM. La cible reste en Terre.','Au tour suivant, choisis « Déjà en Terre ». Pour retirer 3 PM de plus, ajoute Cycle juste avant Orage, mais la cible finira sans état.'],
+ 8:[[st('O','Terre, -2 PM',T),st('D','+120 Force pour toi',T),st('O','Terre, -2 PM',T)],'Environ 395 dégâts, jusqu\'à -4 PM. La cible reste en Terre.','Au tour suivant, choisis « Déjà en Terre ».']},
 {b:'À 5 cases',w:'Orage passe grâce à ta PO. Si tu peux avancer d\'une case sans danger, joue plutôt le tour idéal.',g:[5,5],
  9:[[st('O','Terre, -2 PM',T),st('C','PA remboursé, Terre devient Eau',W),st('Co','Sur toi : +150 Puissance','État consommé'),st('Or','Croix de 1, repousse de 1',T)],'Environ 310 dégâts, jusqu\'à -2 PM. La cible reste en Terre.','Si Contribution est en relance, joue Onde puis Orage.'],
  8:[[st('O','Terre, -2 PM',T),st('C','PA remboursé, Terre devient Eau',W),st('Co','Sur toi : +150 Puissance','État consommé'),st('O','Terre, -2 PM',T)],'Environ 280 dégâts, jusqu\'à -4 PM. La cible reste en Terre.','Si Contribution est en relance, joue Onde deux fois.']},
@@ -176,7 +206,7 @@ const C=[
 const V=(h,b,w,g,steps,r,n)=>({h,b,w,g,11:[steps,r,n]});
 const o=()=>st('O','Terre, -2 PM',T),dr=()=>st('D','+120 Force pour toi',T),bo=()=>st('B','+20 % de résistance','Sur toi ou un allié'),cy=()=>st('C','PA remboursé, Terre devient Eau',W),cz=()=>st('Cy','1 PA, Eau devient Feu',F),me=()=>st('M','Repousse de 2',T);
 const C11=[
-V('Ton tour 1','À 2, 3 ou 4 cases','Ton meilleur tour, sur une cible sans état.',[2,4],[o(),dr(),cy(),st('M','Repousse de 2','Terre + Eau : -3 PM',1),me()],'Environ 860 dégâts, jusqu\'à -5 PM. La cible reste en Terre.','La cible finit 4 cases plus loin. Au tour suivant, joue un des tours « Cible déjà en Terre », ou « À 7, 8 ou 9 cases » si elle est loin.'),
+V('Ton tour 1','À 2, 3 ou 4 cases','Ton meilleur tour, sur une cible sans état.',[2,4],[o(),dr(),cy(),st('M','Repousse de 2','Terre + Eau : -3 PM',1),me()],'Environ 860 dégâts, jusqu\'à -5 PM. La cible reste en Terre.','La cible finit 4 cases plus loin. Au tour suivant, choisis « Déjà en Terre », puis sa nouvelle distance.'),
 V('','Au contact','Météore ne se lance pas à 1 case. Si tu peux reculer d\'une case sans danger, joue plutôt le tour de 2 à 4 cases.',[1,1],[o(),dr(),cy(),st('Co','Sur toi : +150 Puissance','État consommé'),st('Or','Croix de 1, repousse de 1',T)],'Environ 685 dégâts, jusqu\'à -2 PM. La cible reste en Terre.','Si Contribution est en relance, joue Onde, Drain, Orage.'),
 V('','À 5 ou 6 cases','Trop loin pour Drain : la combinaison Terre + Feu le remplace.',[5,6],[o(),cy(),cz(),st('M','Repousse de 2','Terre + Feu : +15 % subis',1),st('Or','Croix de 1, repousse de 1',T)],'Environ 660 dégâts, jusqu\'à -2 PM. La cible reste en Terre.','Les +15 % servent aussi à ton Chevalier s\'il joue juste après toi.'),
 V('','À 7, 8 ou 9 cases','Orage passe jusqu\'à 9 cases avec tes 5 PO.',[7,9],[o(),st('Or','Croix de 1, repousse de 1',T),me()],'Environ 610 dégâts, jusqu\'à -2 PM. La cible reste en Terre.','Si plusieurs ennemis sont collés, vise avec Orage la case qui en touche le plus. Il te reste 1 PA.'),
@@ -184,33 +214,50 @@ V('','À 10 ou 11 cases','Trop loin pour Orage.',[10,11],[o(),o(),me(),bo()],'En
 V('','À 12 cases','Portée maximale d\'Onde avec 5 PO.',[12,12],[o(),o(),bo()],'Environ 370 dégâts, jusqu\'à -4 PM. La cible reste en Terre.','Avance d\'une case si tu peux : Météore ajoute environ 200 dégâts.'),
 V('','Plusieurs ennemis proches','Au moins 2 ennemis à 3 cases ou moins, et assez de PV pour les avoir au contact.',[1,3],[st('G','Zone, vol de vie, attire de 2',W),st('Or','Croix de 1, repousse de 1','Terre + Eau : -3 PM',1),o()],'Environ 300 dégâts par cible touchée deux fois, plus 195 sur celle d\'Onde.','Lance Orage sur ta propre case si les ennemis sont collés à toi : il ne te blesse pas.'),
 V('Cible déjà en Terre','À 2, 3 ou 4 cases','Ton tour en boucle : il finit en Terre, donc tu peux le rejouer.',[2,4],[dr(),cy(),st('O','-2 PM','Terre + Eau : -3 PM',1),me(),me()],'Environ 895 dégâts, jusqu\'à -5 PM. La cible reste en Terre.','Elle finit 4 cases plus loin.'),
-V('','À 5 ou 6 cases','Deux Cycles, puis tout ce qui tape.',[5,6],[cy(),cz(),st('M','Repousse de 2','Terre + Feu : +15 % subis',1),st('Or','Croix de 1, repousse de 1',T),me()],'Environ 715 dégâts. La cible reste en Terre.','Plus loin, joue « À 7, 8 ou 9 cases ».'),
+V('','À 5 ou 6 cases','Deux Cycles, puis tout ce qui tape.',[5,6],[cy(),cz(),st('M','Repousse de 2','Terre + Feu : +15 % subis',1),st('Or','Croix de 1, repousse de 1',T),me()],'Environ 715 dégâts. La cible reste en Terre.','Elle finit plus loin : choisis sa nouvelle distance au tour suivant.'),
 V('Te protéger','Je veux m\'enfuir','Clouer la cible sur place, puis reculer avec tes PM.',[1,4],[o(),st('St','-4 % dégâts','Terre + Eau : -3 PM',1),st('E','-2 PO',A),bo()],'Jusqu\'à -5 PM et -2 PO, et tu résistes mieux.','Recule après le dernier sort, pas avant.'),
 V('','Il va me faire très mal','Réduire les dégâts de la cible la plus dangereuse.',[1,4],[st('St','-4 % dégâts',W),st('E','-2 PO','Eau + Air : -15 % dégâts',1),o(),bo()],'Elle tape près de 20 % moins fort, perd jusqu\'à 2 PM, et tu résistes mieux.','Éloigne-toi quand même si tu peux.'),
 V('','Il tire de loin','Réduire sa portée, puis sortir de sa zone.',[1,11],[st('E','-2 PO',A),st('O','-2 PM','Air + Terre : -3 PO',1),o(),bo()],'Jusqu\'à -5 PO et -4 PM. Tu gagnes 3 PO.','Recule hors de sa nouvelle portée.'),
 V('','Lui retirer des PA','Contre un monstre qui enchaîne plusieurs attaques.',[1,10],[st('L','-2 PA',F),st('E','-2 PO','Feu + Air : -2 PA',1),o(),bo()],'Jusqu\'à -4 PA, -2 PO et -2 PM, et tu résistes mieux.','Utile surtout sur le dernier ennemi dangereux.'),
 V('Personne à portée','Ennemis trop loin','Aucun ennemi à 12 cases ou moins : sans cible, tu ne peux presque pas te booster.',null,[bo()],'+20 % de résistance pendant 2 tours.','Lance-le seulement si les ennemis peuvent t\'atteindre à leur tour. Sinon, garde-le et place-toi pour attaquer au prochain tour.')
 ];
-const L=()=>s.pa===11?C11:C;
+// distance -> tour : [sans état, déjà en Terre]
+const M={8:[[0,0,0,0,1,2,3,3],[5,5,5,5,1,2,3,3]],11:[[1,0,0,0,2,2,3,3,3,4,4,5],[1,7,7,7,8,8,3,3,3,4,4,5]]};M[9]=M[8];
+const SIT={8:[4,6,7,8,9],11:[6,9,10,11,12]};SIT[9]=SIT[8];
+const LOIN={8:10,9:10,11:13};
 const $=i=>document.getElementById(i);
-let s={pa:11,c:0};
-try{const o=JSON.parse(localStorage.getItem('combos-hupper-3'));if(o&&[8,9,11].includes(o.pa)&&(o.pa===11?C11:C)[o.c])s=o}catch(e){}
-const list=()=>{$('cases').innerHTML=L().map((c,i)=>`${c.h?`<h3>${c.h}</h3>`:''}<button id="c${i}" data-c="${i}">${c.b}</button>`).join('')};
-const draw=()=>{
- const c=L()[s.c],[steps,r,n]=c[s.pa];
- $('t').textContent=(c.h||'').startsWith('Cible déjà')||(s.pa===11&&s.c===8)?'Cible déjà en Terre, '+c.b.toLowerCase():c.b;$('w').textContent=c.w;$('r').textContent=r;$('n').textContent=n;
- $('chain').innerHTML=steps.map(x=>{const [nom,e,pa]=S[x.k];return `<li>${rune(e,pa)}<b>${nom}</b><span>${x.s}</span><em class="${x.b?'boom':''}">${x.t}</em></li>`}).join('');
- $('dist').hidden=!c.g;
- $('range').classList.toggle('long',s.pa===11);if(c.g)$('range').innerHTML='<i class="me">Toi</i>'+Array.from({length:s.pa===11?12:8},(_,i)=>i+1).map(d=>`<i class="${d>=c.g[0]&&d<=c.g[1]?'on':''}">${d}</i>`).join('');
- document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===s.c));
- document.querySelectorAll('[data-pa]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pa===s.pa));
- try{localStorage.setItem('combos-hupper-3',JSON.stringify(s))}catch(e){}
+const f=x=>x.replace(/'/g,'’').replace(/(^|\s)-(?=\d)/g,'$1−').replace(/ (PA|PM|PO|%|:|\?|»)/g,'\u00a0$1').replace(/« /g,'«\u00a0');
+const s={pa:11,et:0,cas:'3'};
+const L=()=>s.pa===11?C11:C,max=()=>M[s.pa][0].length;
+const ok=o=>{if(![8,9,11].includes(+o.pa))return;s.pa=+o.pa;s.et=+o.et?1:0;const c=String(o.cas);if(c==='loin'||(+c>=1&&+c<=max())||(c[0]==='s'&&SIT[s.pa][+c.slice(1)]!==undefined))s.cas=c};
+try{const q=new URLSearchParams(location.search);ok(q.get('pa')?{pa:q.get('pa'),et:q.get('et'),cas:q.get('cas')}:JSON.parse(localStorage.getItem('combos-hupper-4')||'{}'))}catch(e){}
+const radio=(v,t,l)=>`<label data-v="${v}"><input type="radio" name="cas" value="${v}"${l?` aria-label="${l}"`:''}><span>${t}</span></label>`;
+const controls=()=>{const n=max();$('dist').style.setProperty('--n',n+1);$('dist').style.setProperty('--m',n>8?7:5);
+ $('dist').innerHTML=Array.from({length:n},(_,i)=>radio(i+1,i+1,i?`${i+1} cases`:'1 case, au contact')).join('')+radio('loin',(n+1)+'+',`${n+1} cases ou plus`);
+ $('sit').innerHTML=SIT[s.pa].map((c,i)=>radio('s'+i,f(L()[c].b))).join('')};
+const draw=move=>{
+ const d=+s.cas,i=s.cas==='loin'?LOIN[s.pa]:s.cas[0]==='s'?SIT[s.pa][+s.cas.slice(1)]:M[s.pa][s.et][d-1],c=L()[i],[steps,r,n]=c[s.pa];
+ for(const x of document.querySelectorAll('input[type=radio]'))x.checked=x.value===String(s[x.name]);
+ for(const l of $('dist').children)l.classList.toggle('near',!!c.g&&+l.dataset.v>=c.g[0]&&+l.dataset.v<=c.g[1]);
+ $('t').textContent=f(c.b==='Cible déjà en Terre'?'À 4 cases ou moins':c.b);$('w').textContent=f(c.w);
+ const m=r.match(/^Environ (\d+) dégâts( par cible[^,.]*)?[,.]?\s*(.*)$/),rest=m?((m[2]?'Dégâts'+m[2]+'. ':'')+m[3].replace(/^et /,'')):r;
+ $('big').hidden=!m;$('big').style.display=m?'':'none';$('big').innerHTML=m?`${m[1]}<small>dégâts environ</small>`:'';
+ $('r').textContent=f(rest.charAt(0).toUpperCase()+rest.slice(1));$('n').textContent=f(n);
+ const ch=$('chain');ch.innerHTML=steps.map((x,k)=>{const [nom,e,pa]=S[x.k];return `<li style="--i:${k}"><div class="top">${ic(e)}<span class="pa">${pa?pa+'\u00a0PA':'Gratuit'}</span></div><div class="bd"><b>${nom}</b><p>${f(x.s)}</p><span class="et${x.b?' boom':''}">${f(x.t)}</span></div></li>`}).join('');
+ ch.classList.remove('go');if(move){void ch.offsetWidth;ch.classList.add('go')}
+ try{localStorage.setItem('combos-hupper-4',JSON.stringify(s))}catch(e){}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)s.c=+b.dataset.c;if(b.dataset.pa&&+b.dataset.pa!==s.pa){const old=s.pa;s.pa=+b.dataset.pa;if(old===11||s.pa===11){s.c=0;list()}calc()}draw()});
-$('mix').innerHTML=[['terre','feu','+15 % subis','Terre + Feu, pour les dégâts'],['terre','eau','-3 PM','Terre + Eau, pour fuir'],['feu','air','-2 PA','Feu + Air, pour gêner'],['eau','air','-15 % dégâts','Eau + Air, pour survivre'],['air','terre','Vol de 3 PO','Air + Terre, contre les tireurs'],['eau','feu','-60 Esquive','Eau + Feu, avant un retrait']].map(([a,b,t,d])=>`<div class="mix"><div style="display:flex;flex:none">${rune(a)}${rune(b)}</div><div><strong>${t}</strong>${d}</div></div>`).join('');
-const calc=()=>{const a=parseFloat($('rt').value),b=parseFloat($('re').value);if(isNaN(a)||isNaN(b)){$('verdict').textContent='Entre les deux résistances.';return}
- const n=s.pa===11,T1=Math.round((n?860:420)*(1-a/100)/5)*5,E1=Math.round((n?340:290)*(1-b/100)/5)*5;
- $('verdict').textContent=E1>T1?`Joue Eau : Stalagmite, Drain, Stalagmite${n?', Déluge':''}. Environ ${E1} dégâts, contre ${T1} en Terre.`:`Joue Terre : ${n?'Onde, Drain, Cycle, Météore, Météore':'Onde, Drain, Orage'}. Environ ${T1} dégâts, contre ${E1} en Eau.`};
-$('rt').addEventListener('input',calc);$('re').addEventListener('input',calc);list();draw();calc();
+const calc=()=>{const v=$('verdict'),a=parseFloat($('rt').value),b=parseFloat($('re').value);if(isNaN(a)||isNaN(b)){v.textContent='Entre les deux résistances.';return}
+ const n=s.pa===11,t=Math.round((n?860:420)*(1-a/100)/5)*5,e=Math.round((n?340:290)*(1-b/100)/5)*5,eau=e>t;
+ v.innerHTML=`<b>Joue ${eau?'Eau':'Terre'}</b><span>${eau?'Stalagmite, Drain, Stalagmite'+(n?', Déluge':''):n?'Onde, Drain, Cycle, Météore, Météore':'Onde, Drain, Orage'}.<br>Environ ${Math.max(e,t)} dégâts, contre ${Math.min(e,t)} en ${eau?'Terre':'Eau'}. <i>Calculé pour ${s.pa}\u00a0PA.</i></span>`};
+document.addEventListener('change',ev=>{const x=ev.target;if(x.type!=='radio')return;
+ if(x.name==='pa'){const old=s.pa;s.pa=+x.value;if(+s.cas>max())s.cas='loin';if(max()!==M[old][0].length)controls();calc()}else if(x.name==='et')s.et=+x.value;else s.cas=x.value;
+ const q=new URLSearchParams({pa:s.pa,et:s.et,cas:s.cas});history.replaceState(null,'','?'+q+location.hash);draw(true)});
+document.querySelector('.ask').addEventListener('submit',e=>e.preventDefault());
+$('mix').innerHTML=[['terre','feu','+15 % subis','Terre et Feu, pour les dégâts'],['terre','eau','-3 PM','Terre et Eau, pour fuir'],['feu','air','-2 PA','Feu et Air, pour gêner'],['eau','air','-15 % dégâts','Eau et Air, pour survivre'],['air','terre','Vol de 3 PO','Air et Terre, contre les tireurs'],['eau','feu','-60 Fuite','Eau et Feu, pour garder au contact']].map(([a,b,t,d])=>`<li><span class="pair">${ic(a)}${ic(b)}</span><div><b>${f(t)}</b><i>${d}</i></div></li>`).join('');
+$('rt').addEventListener('input',calc);$('re').addEventListener('input',calc);
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches},name=()=>$('theme').setAttribute('aria-label',dark()?'Passer en mode clair':'Passer en mode sombre');
+$('theme').addEventListener('click',()=>{const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}name()});
+name();controls();draw();calc();
 }
 </script></body></html>
