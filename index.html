@@ -62,7 +62,7 @@ input{font:700 18px/1 "Nunito Sans",system-ui,sans-serif;width:130px;min-height:
 <div class="stage" aria-live="polite">
 <div><h2 id="t"></h2><p id="w"></p></div>
 <ol class="chain" id="chain"></ol>
-<div><p style="font-weight:700;margin-bottom:8px">Distance de la cible, en cases</p><div class="range" id="range"></div></div>
+<div id="dist"><p style="font-weight:700;margin-bottom:8px">Distance de la cible, en cases</p><div class="range" id="range"></div></div>
 <div class="out"><p id="r"></p><p id="n"></p></div>
 </div></div>
 </section>
@@ -126,6 +126,7 @@ const rune=(e,pa)=>`<svg class="rune" viewBox="0 0 100 100" aria-hidden="true"><
 const S={O:['Onde Sismique','terre',3],M:['Météore','terre',3],L:['Lance-flamme','feu',3],St:['Stalagmite','eau',3],E:['Éther','air',3],D:['Drain','neutre',2],C:['Cycle','neutre',0],B:['Bouclier Élémentaire','neutre',2],Co:['Contribution','neutre',2],R:['Runification','neutre',2],G:['Glacier','eau',4],Or:['Orage','terre',4]};
 const T='État Terre',W='État Eau',F='État Feu',A='État Air';
 const st=(k,s,t,b)=>({k,s,t,b});
+const both=x=>({8:x,9:x});
 const C=[
 {h:'Ton tour 1',b:'À 4 cases ou moins',w:'Ton tour 1 idéal, sur une cible sans état.',g:[1,4],
  9:[[st('O','Terre, -2 PM',T),st('D','+120 Force pour toi',T),st('Or','Croix de 1, repousse de 1',T)],'Environ 420 dégâts, jusqu\'à -2 PM. La cible reste en Terre.','Au tour suivant, joue « Cible déjà en Terre ». Pour retirer 3 PM de plus, ajoute Cycle juste avant Orage, mais la cible finira sans état.'],
@@ -156,7 +157,11 @@ const C=[
  8:[[st('E','-2 PO',A),st('O','-2 PM','Air + Terre : -3 PO',1),st('R','Vol de vie','Active la rune')],'Jusqu\'à -5 PO et -2 PM. Tu gagnes 3 PO.','Recule hors de sa nouvelle portée.']},
 {b:'Lui retirer des PA',w:'Contre un monstre qui enchaîne plusieurs attaques.',g:[1,4],
  9:[[st('L','-2 PA',F),st('E','-2 PO','Feu + Air : -2 PA',1),st('O','Terre, -2 PM',T)],'Jusqu\'à -4 PA, -2 PO et -2 PM.','Utile surtout sur le dernier ennemi dangereux.'],
- 8:[[st('L','-2 PA',F),st('E','-2 PO','Feu + Air : -2 PA',1),st('R','Vol de vie','Active la rune')],'Jusqu\'à -4 PA et -2 PO, et tu récupères un peu de vie.','Utile surtout sur le dernier ennemi dangereux.']}
+ 8:[[st('L','-2 PA',F),st('E','-2 PO','Feu + Air : -2 PA',1),st('R','Vol de vie','Active la rune')],'Jusqu\'à -4 PA et -2 PO, et tu récupères un peu de vie.','Utile surtout sur le dernier ennemi dangereux.']},
+{h:'Personne à portée',b:'1er tour d\'attente',w:'Aucun ennemi à 8 cases ou moins. Place-toi d\'abord, puis lance tout sur ta propre case.',...both(
+ [[st('B','+20 % de résistance','Rune Terre sous toi'),st('R','+40 Force, soin de 5 %','Rune consommée'),st('Or','Sur toi, sans te blesser','Rune Terre sous toi')],'+40 Force pendant 3 tours : ton prochain Onde, Drain, Orage tape environ 6 % plus fort.','Si aucune rune n\'apparaît après Bouclier, joue Orage, Runification, puis Bouclier. Écarte ton Chevalier : Orage repousse les alliés collés à toi. Garde Contribution, elle ne donne rien sans ennemi en état.'])},
+{b:'2e tour d\'attente',w:'Toujours personne à portée. Reste sur la même case, sinon tu perds la rune du tour d\'avant.',...both(
+ [[st('R','+40 Force, soin de 5 %','Rune consommée'),st('Or','Sur toi, sans te blesser','Rune Terre sous toi'),st('R','+40 Force, soin de 5 %','Rune consommée')],'+120 Force au total avec le 1er tour : ton prochain Onde, Drain, Orage tape environ 20 % plus fort.','Runification se cumule jusqu\'à 6 fois. Dès qu\'un ennemi est à 8 cases ou moins, attaque plutôt que d\'attendre.'])}
 ];
 const $=i=>document.getElementById(i);
 let s={pa:9,c:0};
@@ -166,7 +171,8 @@ const draw=()=>{
  const c=C[s.c],[steps,r,n]=c[s.pa];
  $('t').textContent=c.b;$('w').textContent=c.w;$('r').textContent=r;$('n').textContent=n;
  $('chain').innerHTML=steps.map(x=>{const [nom,e,pa]=S[x.k];return `<li>${rune(e,pa)}<b>${nom}</b><span>${x.s}</span><em class="${x.b?'boom':''}">${x.t}</em></li>`}).join('');
- $('range').innerHTML='<i class="me">Toi</i>'+[1,2,3,4,5,6,7,8].map(d=>`<i class="${d>=c.g[0]&&d<=c.g[1]?'on':''}">${d}</i>`).join('');
+ $('dist').hidden=!c.g;
+ if(c.g)$('range').innerHTML='<i class="me">Toi</i>'+[1,2,3,4,5,6,7,8].map(d=>`<i class="${d>=c.g[0]&&d<=c.g[1]?'on':''}">${d}</i>`).join('');
  document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===s.c));
  document.querySelectorAll('[data-pa]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pa===s.pa));
  try{localStorage.setItem('combos-hupper-2',JSON.stringify(s))}catch(e){}
